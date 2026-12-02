@@ -6,15 +6,15 @@ Os requisitos selecionados consideram autenticação, autorização, validação
 
 ## Requisitos selecionados
 
-### 1. v5.0.0-6.2 – Segurança de senhas
+### 1. v5.0.0-11.4.2 – Armazenamento seguro de senhas
 
-**Referência:** ASVS V6 – Authentication.
+**Referência:** ASVS V11 – Cryptography.
 
-**Implementação:** As senhas dos usuários são armazenadas utilizando bcrypt, evitando o armazenamento de senhas em texto puro.
+**Implementação:** As senhas dos usuários são armazenadas utilizando bcrypt, com fator de custo 10, evitando o armazenamento de senhas em texto puro.
 
-**Evidência:** Implementação de hash de senha no serviço de autenticação/usuários.
+**Evidência:** Implementação de hash de senha no serviço de usuários, utilizando bcrypt.
 
-**Situação:** Implementado. Os parâmetros do bcrypt ainda precisam ser verificados.
+**Situação:** Implementado.
 
 ### 2. v5.0.0-8.2.1 – Restrição de acesso a funções
 
@@ -28,7 +28,7 @@ Os requisitos selecionados consideram autenticação, autorização, validação
 
 ### 3. v5.0.0-2.2.1 – Validação de entradas
 
-**Referência:** ASVS V2 – Validation and Sanitization.
+**Referência:** ASVS V2 – Validation and Business Logic.
 
 **Implementação:** Os dados recebidos nas requisições são validados utilizando Zod, de acordo com os schemas definidos.
 
@@ -40,7 +40,7 @@ Os requisitos selecionados consideram autenticação, autorização, validação
 
 **Referência:** ASVS V1 – Encoding and Sanitization.
 
-**Implementação:** O acesso ao banco de dados é realizado utilizando Prisma ORM, que permite o uso de consultas parametrizadas e reduz os riscos de SQL Injection.
+**Implementação:** O acesso ao banco de dados é realizado por meio do Prisma ORM, utilizando operações que abstraem e parametrizam as consultas, contribuindo para a redução do risco de SQL Injection.
 
 **Evidência:** Utilização do Prisma ORM nas operações com PostgreSQL.
 
@@ -54,7 +54,7 @@ Os requisitos selecionados consideram autenticação, autorização, validação
 
 **Evidência:** `errorMiddleware.js` e `notFoundMiddleware.js`.
 
-**Situação:** Implementado. O tratamento centralizado foi configurado.
+**Situação:** Implementado.
 
 ## Justificativa
 
