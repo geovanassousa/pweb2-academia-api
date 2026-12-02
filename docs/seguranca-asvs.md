@@ -102,10 +102,3 @@ A seleção utiliza o OWASP ASVS 5.0.0 como referência de verificação. A impl
 
 **Conclusão:** O middleware de rota inexistente está funcionando.
 
-### Teste 5 – Cache Redis
-
-**Endpoint:** GET /workouts
-
-**Resultado:** Os logs das instâncias registraram consulta ao banco de dados e recuperação por CACHE.
-
-**Conclusão:** O Redis está funcionando como mecanismo de cache para a listagem de treinos.
